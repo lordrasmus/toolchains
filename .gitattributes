@@ -1,3 +1,4 @@
 linux-kvx.tar.xz filter=lfs diff=lfs merge=lfs -text
 linux-nds32-3.4.112.tar.xz filter=lfs diff=lfs merge=lfs -text
 linux-lm32-3.5.tar.xz filter=lfs diff=lfs merge=lfs -text
+linux-lm32-vintux-6.18.71.tar.xz filter=lfs diff=lfs merge=lfs -text
