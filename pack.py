@@ -316,11 +316,12 @@ if not os.path.exists( sysroot_path + "/usr/lib/crt1.o" ):
         sys.exit( 1)
 
 #print( sysroot_path )
-if os.path.exists( sysroot_path + "/usr/lib/!m4"):
-        print(" !! ERROR !m4 im sysroot gefunden. fixing")
-        os.system("mv " + sysroot_path + "/usr/lib/!m4/* " + sysroot_path + "/usr/lib" )
-        os.system("rm -rf " + sysroot_path + "/usr/lib/!m4/")
-        
+# multilib directory of a gcc built for a single CPU, for example !m4 or !m2
+for d in glob.glob( sysroot_path + "/usr/lib/!m*"):
+        print(" !! " + os.path.basename(d) + " im sysroot gefunden. fixing")
+        os.system("mv '" + d + "'/* " + sysroot_path + "/usr/lib" )
+        os.system("rmdir '" + d + "'" )
+
 
 #sys.exit(1)
 
